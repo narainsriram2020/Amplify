@@ -1,0 +1,496 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #F4F1EA;
+  --ink: #1a1a1a;
+  --accent: #B8532A;
+  --accent-light: #D4845F;
+  --success: #2D6A4F;
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+}
+
+/* ── Selection ────────────────────────────────────────── */
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ── Buttons ──────────────────────────────────────────── */
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-medium transition-all duration-200;
+}
+
+.btn-primary {
+  @apply btn bg-ink text-paper hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-primary:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.btn-accent {
+  @apply btn bg-accent text-paper hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-accent:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  @apply btn border border-ink/30 text-ink hover:bg-ink/5;
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.btn-sm {
+  @apply px-3 py-1.5 text-sm rounded;
+}
+
+/* ── Form fields ──────────────────────────────────────── */
+
+.field {
+  @apply w-full px-4 py-3 bg-paper border border-ink/30 rounded-md
+         focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20
+         transition-all duration-200;
+  font-family: Georgia, serif;
+}
+
+.field::placeholder {
+  color: rgba(26, 26, 26, 0.35);
+}
+
+/* ── Typography ───────────────────────────────────────── */
+
+.testimony {
+  font-family: 'Times New Roman', Times, serif;
+  line-height: 1.7;
+}
+
+.teleprompter {
+  font-family: Georgia, serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.5;
+}
+
+/* ── Tone chips ───────────────────────────────────────── */
+
+.chip {
+  @apply px-4 py-2 rounded-full text-sm font-medium border border-ink/25 text-ink/70
+         transition-all duration-200 cursor-pointer;
+}
+
+.chip:hover {
+  @apply border-ink/50 text-ink;
+  transform: translateY(-1px);
+}
+
+.chip:disabled {
+  @apply opacity-50 cursor-not-allowed;
+  transform: none;
+}
+
+.chip-active {
+  @apply bg-ink text-paper border-ink shadow-sm;
+}
+
+.chip-active:hover {
+  @apply text-paper;
+  transform: translateY(-1px);
+}
+
+/* ── Tab bar ──────────────────────────────────────────── */
+
+.tab-bar {
+  @apply flex overflow-x-auto border border-ink/15 border-b-0 rounded-t-lg bg-white/60;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  @apply flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-ink/45
+         border-b-2 border-transparent transition-all duration-200 whitespace-nowrap
+         relative;
+}
+
+.tab:hover {
+  @apply text-ink/80 bg-ink/[0.03];
+}
+
+.tab-active {
+  @apply text-ink border-b-accent bg-white;
+}
+
+.tab-icon {
+  @apply text-base;
+}
+
+.tab-label {
+  @apply hidden sm:inline;
+}
+
+/* ── History drawer ───────────────────────────────────── */
+
+.history-toggle {
+  @apply fixed left-4 top-1/2 -translate-y-1/2 z-50
+         w-11 h-11 rounded-full bg-white border border-ink/20
+         flex items-center justify-center text-ink/60
+         hover:text-ink hover:border-ink/40 hover:shadow-lg
+         transition-all duration-200;
+}
+
+.history-toggle:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.history-badge {
+  @apply absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-paper
+         text-[10px] font-bold flex items-center justify-center
+         shadow-sm;
+}
+
+.drawer {
+  @apply fixed left-0 top-0 h-full w-80 max-w-[85vw] bg-paper border-r border-ink/15
+         z-50 flex flex-col;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: none;
+}
+
+.drawer-open {
+  transform: translateX(0);
+  box-shadow: 8px 0 32px rgba(26, 26, 26, 0.12);
+}
+
+/* ── Action plan steps ────────────────────────────────── */
+
+.action-step {
+  @apply py-4 border-b border-ink/10;
+}
+
+.action-step:last-child {
+  @apply border-b-0;
+}
+
+.step-number {
+  @apply w-7 h-7 rounded-full bg-ink text-paper text-sm font-bold
+         flex items-center justify-center shrink-0 mt-0.5;
+}
+
+/* ── Q&A items ────────────────────────────────────────── */
+
+.qa-item {
+  @apply py-5 border-b border-ink/10;
+}
+
+.qa-item:last-child {
+  @apply border-b-0;
+}
+
+.qa-question {
+  @apply font-semibold text-ink mb-2 leading-relaxed;
+}
+
+.qa-response {
+  @apply text-ink/75 leading-relaxed pl-6 border-l-2 border-accent/30;
+}
+
+/* ── How-it-works steps ───────────────────────────────── */
+
+.how-strip {
+  @apply relative;
+}
+
+.how-strip::before {
+  content: '';
+  @apply absolute top-5 left-[calc(16.67%+20px)] right-[calc(16.67%+20px)]
+         h-[2px] bg-ink/10;
+}
+
+.how-step {
+  @apply flex flex-col items-center text-center p-5 relative;
+}
+
+.how-step-num {
+  @apply w-10 h-10 rounded-full border-2 border-accent text-accent
+         flex items-center justify-center font-bold text-lg mb-3
+         bg-paper relative z-10 transition-all duration-300;
+}
+
+.how-step:hover .how-step-num {
+  @apply bg-accent text-paper;
+  transform: scale(1.1);
+}
+
+/* ── Word count meter ─────────────────────────────────── */
+
+.meter-track {
+  @apply h-1.5 rounded-full bg-ink/10 overflow-hidden;
+}
+
+.meter-fill {
+  @apply h-full rounded-full transition-all duration-500 ease-out;
+}
+
+.meter-fill-good {
+  background: var(--success);
+}
+
+.meter-fill-over {
+  background: #C4302B;
+}
+
+.meter-fill-under {
+  background: var(--accent);
+}
+
+/* ── Progress stepper (generation) ────────────────────── */
+
+.progress-stepper {
+  @apply flex flex-col gap-3 py-2;
+}
+
+.progress-step {
+  @apply flex items-center gap-3 text-sm transition-all duration-300;
+}
+
+.progress-step-icon {
+  @apply w-6 h-6 rounded-full flex items-center justify-center shrink-0
+         text-xs font-bold transition-all duration-300;
+}
+
+.progress-step-pending .progress-step-icon {
+  @apply border-2 border-ink/20 text-ink/30;
+}
+
+.progress-step-active .progress-step-icon {
+  @apply bg-accent text-paper border-2 border-accent;
+  animation: progressPulse 1.2s ease-in-out infinite;
+}
+
+.progress-step-done .progress-step-icon {
+  @apply bg-ink text-paper border-2 border-ink;
+}
+
+.progress-step-pending {
+  @apply text-ink/30;
+}
+
+.progress-step-active {
+  @apply text-ink font-medium;
+}
+
+.progress-step-done {
+  @apply text-ink/60;
+}
+
+@keyframes progressPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 83, 42, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(184, 83, 42, 0); }
+}
+
+/* ── Toast notifications ──────────────────────────────── */
+
+.toast-container {
+  @apply fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none;
+}
+
+.toast {
+  @apply px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium
+         pointer-events-auto;
+  animation: toastIn 0.3s ease-out, toastOut 0.3s ease-in 1.7s forwards;
+}
+
+.toast-success {
+  @apply bg-ink text-paper;
+}
+
+.toast-info {
+  background: var(--accent);
+  @apply text-paper;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(0.95); }
+}
+
+/* ── Animations ───────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes tabFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-content-enter {
+  animation: tabFade 0.25s ease-out;
+}
+
+/* ── Misc ─────────────────────────────────────────────── */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kbd {
+  @apply inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium
+         bg-ink/10 text-ink/50 rounded border border-ink/15;
+}
+
+/* ── Before / After diff ──────────────────────────────── */
+
+.before-after-container {
+  @apply bg-white/60 border border-ink/20 rounded-lg p-6 mb-8;
+}
+
+.before-panel {
+  @apply bg-paper border border-ink/10 rounded-lg p-4;
+}
+
+.after-panel {
+  @apply bg-white border border-ink/15 rounded-lg p-4;
+}
+
+.diff-added {
+  background: rgba(45, 106, 79, 0.12);
+  border-bottom: 2px solid rgba(45, 106, 79, 0.35);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ── Speech Practice ──────────────────────────────────── */
+
+.practice-script {
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.6;
+}
+
+.practice-word {
+  transition: color 0.15s ease, background 0.15s ease;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.practice-matched {
+  color: rgba(244, 241, 234, 0.45);
+}
+
+.practice-current {
+  color: #FFFFFF;
+  background: rgba(184, 83, 42, 0.6);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.practice-upcoming {
+  color: rgba(244, 241, 234, 0.85);
+}
+
+.practice-mic-pulse {
+  animation: micPulse 1s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+.practice-score-enter {
+  animation: scoreEnter 0.5s ease-out;
+}
+
+@keyframes scoreEnter {
+  from { opacity: 0; transform: scale(0.8) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Stats bar ────────────────────────────────────────── */
+
+.stats-bar {
+  @apply flex items-center justify-center gap-6 py-3 text-xs text-ink/40;
+}
+
+.stats-bar .stat-item {
+  @apply flex items-center gap-1.5;
+}
+
+.stats-bar .stat-value {
+  @apply font-semibold text-ink/55;
+}
+
+/* ── Print stylesheet ─────────────────────────────────── */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+  }
+
+  .history-toggle,
+  .drawer,
+  .tab-bar,
+  .toast-container,
+  .btn-ghost,
+  .btn-accent,
+  .btn-primary,
+  footer,
+  header,
+  .how-strip,
+  nav {
+    display: none !important;
+  }
+
+  .testimony {
+    font-size: 12pt;
+    line-height: 1.6;
+  }
+
+  @page {
+    margin: 1in;
+  }
+}
